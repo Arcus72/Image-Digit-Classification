@@ -1,0 +1,13 @@
+name: mnist-env
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - tensorflow==2.17.0
+      - scikit-learn
+      - pandas
+      - matplotlib
+      - mlflow
+      - azureml-mlflow

@@ -12,7 +12,7 @@ WORKSPACE_NAME = os.getenv("WORKSPACE_NAME")
 OUTPUT_DIR = "./downloaded_model"
 
 # Paste the job name printed by train_model_azure.py
-JOB_NAME = ""  # e.g. "keen_worm_sxjp1m6ntq"
+JOB_NAME = "plum_wire_b7xbb9dyh5"  # e.g. "keen_worm_sxjp1m6ntq"
 
 ml_client = MLClient(
     credential=DefaultAzureCredential(),
@@ -24,9 +24,13 @@ ml_client = MLClient(
 # ==========================================
 # DOWNLOADING THE TRAINED MODEL
 # ==========================================
+job = ml_client.jobs.get(JOB_NAME)
+best_trial_name = (job.properties or {}).get("best_child_run_id") or JOB_NAME
+print(f"Downloading model from job/trial: {best_trial_name}")
+
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 ml_client.jobs.download(
-    name=JOB_NAME,
+    name=best_trial_name,
     output_name="model_output",
     download_path=OUTPUT_DIR,
 )
